@@ -1,0 +1,14 @@
+{
+  "name": "mi-projecto",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "backend": "npm run start --prefix backend",
+    "dev:all": "concurrently -n api,web -c yellow,cyan \"npm run backend\" \"npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

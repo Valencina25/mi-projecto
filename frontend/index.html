@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Mi sitio web completo">
+  <meta name="keywords" content="HTML5, CSS3, JavaScript, Grid, Flexbox">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Web - Inicio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="indexeddb.js"></script>
+</head>
+<body>
+  <div id="agrupar">
+    <header id="cabecera">
+      <canvas id="micanvas" width="300" height="80"></canvas>
+      <h1>Bienvenido a Mi Sitio Web</h1>
+    </header>
+
+    <button id="menu-toggle" onclick="toggleMenu()">☰ Menú</button>
+
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="#inicio" class="active" onclick="mostrarSeccion('inicio')">Inicio</a></li>
+        <li><a href="#galeria" onclick="mostrarSeccion('galeria')">Galería</a></li>
+        <li><a href="#servicios" onclick="mostrarSeccion('servicios')">Servicios</a></li>
+        <li><a href="#contacto" onclick="mostrarSeccion('contacto')">Contacto</a></li>
+        <li><a href="#datos" onclick="mostrarSeccion('datos')">Datos</a></li>
+        <li><a href="#historial" onclick="mostrarSeccion('historial')">Historial</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="inicio">
+        <article>
+          <header>
+            <h1>Bienvenido a nuestro blog</h1>
+            <h2>Descubre contenido increíble</h2>
+            <time datetime="2026-05-10">10 de Mayo, 2026</time>
+          </header>
+          <p>Este es el texto de mi primer mensaje. Aquí encontrarás información interesante sobre diversos temas de tecnología y desarrollo web.</p>
+          <figure>                                              <img src="imagen/images (2).jpg" alt="La Romería">
+            <figcaption>Un hermoso paisaje religioso</figcaption>
+          </figure>
+          <footer>
+            <p onclick="mostrarAlerta('comentarios')">comentarios (5)</p>
+          </footer>
+        </article>
+        <article>
+          <header>
+            <h1>Segundo artículo</h1>
+            <h2>Más contenido para ti</h2>
+            <time datetime="2026-05-15">15 de Mayo, 2026</time>
+          </header>
+          <p>Este es el texto de mi segundo mensaje. Continuamos explorando nuevas ideas y conceptos emocionantes en el mundo digital.</p>
+          <footer>
+            <p onclick="mostrarAlerta('comentarios')">comentarios (3)</p>
+          </footer>
+        </article>
+      </section>
+
+      <section id="galeria" style="display: none;">
+        <h2 style="margin-bottom: 20px; color: #2c3e50;">Galería de Imágenes</h2>
+        <input type="file" id="file-input" accept="image/*" style="display:none" onchange="subirArchivo(event)">
+        <button onclick="subirImagen()" style="margin-bottom: 20px; background: #2ecc71;">+ Agregar desde URL</button>
+        <button onclick="document.getElementById('file-input').click()" style="margin-bottom: 20px; background: #e67e22;">+ Subir archivo</button>
+        <div id="upload-progress" style="display:none;">
+          <div id="progress-track"><div id="progress-bar"></div></div>
+          <span id="progress-text">0%</span>
+        </div>
+        <div id="drop-zone">
+          <p>📁 Arrastra y suelta una imagen aquí</p>
+        </div>
+        <div class="galeria-grid" id="galeria-container">
+          <div class="galeria-item animated">
+            <img src="imagenes/aguacate.jpg" alt="Imagen 1" onclick="abrirModal('imagenes/aguacate.jpg', 'Aguacate')">
+            <button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button>
+            <div class="overlay">
+              <p>Aguacate sevillano 5€/kg</p>
+            </div>
+          </div>
+          <div class="galeria-item animated">
+            <img src="imagenes/albaricoque.jpg" alt="Imagen 2" onclick="abrirModal('imagenes/albaricoque.jpg', 'Albaricoque')">
+            <button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button>
+            <div class="overlay">
+              <p>Albaricoque 5€/kg</p>
+            </div>
+          </div>
+          <div class="galeria-item animated">
+            <img src="imagenes/ajos.jpg" alt="Imagen 3" onclick="abrirModal('imagenes/ajos.jpg', 'Ajos')">
+            <button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button>
+            <div class="overlay">
+              <p>Ajos blancos 6€/kg</p>
+            </div>
+          </div>
+          <div class="galeria-item animated">
+            <img src="imagenes/botijo.jpg" alt="Imagen 4" onclick="abrirModal('imagenes/botijo.jpg', 'Botijo')">
+            <button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button>
+            <div class="overlay">
+              <p>Típico Rural</p>
+            </div>
+          </div>
+          <div class="galeria-item animated">
+            <img src="imagenes/acelga.jpg" alt="Imagen 4" onclick="abrirModal('imagenes/botijo.jpg', 'Botijo')">
+            <button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button>
+            <div class="overlay">
+              <p>Acelgas rizadas</p>
+            </div>
+          </div>
+          <div class="galeria-item animated">
+            <img src="imagenes/berejena morada.jpg" alt="Imagen 5" onclick="abrirModal('imagenes/berejena morada.jpg', 'Berenjena')">
+            <button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button>
+            <div class="overlay">
+              <p>Berenjena morada 4€/kg</p>
+            </div>
+          </div>
+        </div>
+        <div id="galeria-info" style="text-align: center; padding: 20px; color: #7f8c8d;">
+          Total de imágenes: <span id="total-imagenes">0</span>
+        </div>
+      </section>
+
+      <section id="servicios" style="display: none;">
+        <h2 style="margin-bottom: 20px; color: #2c3e50;">Nuestros Servicios</h2>
+        <div class="servicios-grid">
+          <div class="servicio-card animated">
+            <div class="icono">🎨</div>
+            <h3>Diseño Web</h3>
+            <p>Creamos sitios web modernos, responsivos y visualmente atractivos con las últimas tendencias en diseño.</p>
+            <button onclick="mostrarAlerta('Diseño Web')">Más información</button>
+          </div>
+          <div class="servicio-card animated">
+            <div class="icono">💻</div>
+            <h3>Desarrollo</h3>
+            <p>Desarrollamos aplicaciones web completas usando tecnologías modernas como HTML5, CSS3 y JavaScript.</p>
+            <button onclick="mostrarAlerta('Desarrollo')">Más información</button>
+          </div>
+          <div class="servicio-card animated">
+            <div class="icono">🚀</div>
+            <h3>SEO y Marketing</h3>
+            <p>Mejoramos la visibilidad de tu sitio web en buscadores y ayudamos a llegar a más clientes potenciales.</p>
+            <button onclick="mostrarAlerta('SEO')">Más información</button>
+          </div>
+        </div>
+        <div id="seccioncanvas">
+          <h3>Estadísticas de Servicios</h3>
+          <canvas id="graficocanvas" width="500" height="250"></canvas>
+        </div>
+      </section>
+
+      <section id="contacto" style="display: none;">
+        <h2 style="margin-bottom: 20px; color: #2c3e50;">Contáctanos</h2>
+        <div class="contacto-layout">
+          <div class="form-box">
+            <h3>Formulario de Contacto</h3>
+            <form id="form-contacto">
+              <label for="nombre">Nombre completo:</label>
+              <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+
+              <label for="email">Correo electrónico:</label>
+              <input type="email" id="email" placeholder="tu@email.com" required>
+
+              <label for="asunto">Asunto:</label>
+              <input type="text" id="asunto" placeholder="¿Sobre qué nos escribes?" required>
+
+              <label for="mensaje">Mensaje:</label>
+              <textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+              <button type="button" id="btn-geolocation" onclick="obtenerUbicacion()" style="background:#9b59b6;">📍 Obtener ubicación</button>
+              <input type="hidden" id="lat" name="lat">
+              <input type="hidden" id="lng" name="lng">
+
+              <input type="submit" value="Enviar mensaje">
+            </form>
+          </div>
+          <div class="info-contacto">
+            <h3>Información de Contacto</h3>
+            <div class="info-item">
+              <span class="icono">📍</span>
+              <span>Calle italica 6, valencina concepcion sevilla</span>
+            </div>
+            <div id="mapa"></div>
+            <div class="info-item">
+              <span class="icono">📞</span>
+              <span>+34 652 864 329</span>
+            </div>
+            <div class="info-item">
+              <span class="icono">✉️</span>
+              <span>info@miweb.com</span>
+            </div>
+            <div class="info-item">
+              <span class="icono">🕐</span>
+              <span>Lun - Vie: 9:00 - 18:00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="columna">
+        <blockquote>
+          <p><strong>Tip del día:</strong></p>
+          <p>Mantén tu código organizado y bien documentado desde el principio.</p>
+        </blockquote>
+        <blockquote>
+          <p><strong>Nota:</strong></p>
+          <p>La práctica constante es la clave del aprendizaje.</p>
+        </blockquote>
+      </aside>
+
+      <div id="form-section">
+        <div class="form-box">
+          <h3>Registro de Usuario</h3>
+          <form name="informacion" method="get">
+            <label for="usuario">Nombre de usuario:</label>
+            <input type="text" name="usuario" id="usuario" pattern="[A-Za-z]{3,}" maxlength="10" placeholder="Mínimo 3 letras" required>
+
+            <label for="email-reg">Correo electrónico:</label>
+            <input type="email" name="email-reg" id="email-reg" placeholder="tu@email.com" required>
+
+            <label for="password">Contraseña:</label>
+            <input type="password" name="password" id="password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+
+            <label for="miedad">¿Cuál es tu edad?</label>
+            <input type="range" name="miedad" id="miedad" min="0" max="80" step="20" value="20">
+            <output id="rango">0 - 20 años</output>
+
+            <input type="button" id="enviar" value="Registrarse">
+          </form>
+        </div>
+      </div>
+
+      <section id="datos" style="display: none;">
+        <h2 style="margin-bottom: 20px; color: #2c3e50;">Datos en IndexedDB</h2>
+        <div style="margin-bottom: 15px;">
+          <button onclick="verDatos('imagenes')" style="background: #3498db;">Imágenes</button>
+          <button onclick="verDatos('contactos')" style="background: #2ecc71;">Contactos</button>
+          <button onclick="verDatos('usuarios')" style="background: #e67e22;">Usuarios</button>
+          <button id="btn-sync" onclick="sincronizarTodo()" style="background: #9b59b6;">Sincronizar todo con servidor</button>
+          <button onclick="verCache()" style="background: #1abc9c;">📦 Ver caché SW</button>
+        </div>
+        <div id="datos-container" style="background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+          <p style="color: #7f8c8d;">Selecciona una categoría para ver los datos.</p>
+        </div>
+      </section>
+
+      <section id="historial" style="display: none;">
+        <h2 style="margin-bottom: 20px; color: #2c3e50;">Historial de Actividad</h2>
+        <div id="historial-container" style="background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+          <p style="color: #7f8c8d;">Cargando historial...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="pie">
+      <p>&copy; 2026 Mi Web. Todos los derechos reservados.</p>
+      <p>Hecho con amor y código</p>
+      <p><span id="status-badge" class="status-online">🟢 En línea</span> <span id="sw-badge" class="status-away">⏳ SW cargando...</span> <span id="ws-badge" class="status-away">🔴 Desconectado</span></p>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal" onclick="cerrarModal(event)">
+    <div class="modal-content">
+      <img id="modal-img" src="" alt="Imagen ampliada">
+      <p id="modal-desc"></p>
+      <div style="margin: 15px 0;">
+        <label style="display: inline;">Filtro:</label>
+        <select id="filtro-select" onchange="cambiarFiltro(this.value)" style="padding: 8px; border-radius: 5px; margin-left: 10px;">
+          <option value="none">Sin filtro</option>
+          <option value="grayscale(100%)">Blanco y negro</option>
+          <option value="sepia(100%)">Sepia</option>
+          <option value="blur(2px)">Difuminado</option>
+          <option value="brightness(1.5)">Brillo</option>
+          <option value="contrast(1.5)">Contraste</option>
+        </select>
+      </div>
+      <div>
+        <button class="guardar-btn" onclick="guardarImagen()">💾 Guardar</button>
+        <button class="cerrar-modal" onclick="cerrarModalDirecto()">✖ Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById('nav-menu').classList.toggle('active');
+    }
+
+    function mostrarSeccion(seccion){
+      var secciones = ['inicio', 'galeria', 'servicios', 'contacto', 'datos', 'historial'];
+      secciones.forEach(function(sec){
+        document.getElementById(sec).style.display = 'none';
+      });
+      document.getElementById(seccion).style.display = 'block';
+
+      var links = document.querySelectorAll('nav a');
+      links.forEach(function(link){
+        link.classList.remove('active');
+      });
+      var activeLink = document.querySelector('nav a[href="#' + seccion + '"]');
+      if (activeLink) activeLink.classList.add('active');
+
+      if(seccion === 'servicios'){
+        dibujarGrafico();
+      }
+
+      if(seccion === 'contacto'){
+        initMap();
+      }
+
+      if(seccion === 'historial'){
+        mostrarHistorial();
+      }
+
+      if(window.innerWidth <= 768){
+        document.getElementById('nav-menu').classList.remove('active');
+      }
+    }
+
+    function mostrarAlerta(tipo){
+      alert('Hiciste clic en: ' + tipo);
+    }
+
+    function cerrarModal(event){
+      if(event.target.id === 'modal'){
+        document.getElementById('modal').classList.remove('active');
+      }
+    }
+
+    function cerrarModalDirecto(){
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    var imageWorker = null;
+
+    function initWorker() {
+      try {
+        imageWorker = new Worker('worker.js');
+        imageWorker.onmessage = function (e) {
+          if (e.data.type === 'redimensionada') {
+            var pend = pendientes[e.data.id];
+            if (pend) {
+              delete pendientes[e.data.id];
+              pend(e.data.dataUrl);
+            }
+          }
+        };
+        imageWorker.onerror = function () { imageWorker = null; };
+      } catch (e) {
+        console.warn('Worker no disponible:', e);
+        imageWorker = null;
+      }
+    }
+
+    var pendientes = {};
+    var workerId = 0;
+
+    function procesarConWorker(dataUrl) {
+      return new Promise(function (resolve) {
+        if (!imageWorker) return resolve(dataUrl);
+        var id = ++workerId;
+        pendientes[id] = resolve;
+        imageWorker.postMessage({ type: 'redimensionar', dataUrl: dataUrl, maxDimension: 1200, quality: 0.85, id: id });
+      });
+    }
+
+    async function procesarArchivo(file) {
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        alert('El archivo es demasiado grande (máx. 5MB)');
+        return;
+      }
+      if (!imageWorker) initWorker();
+      var reader = new FileReader();
+      reader.onload = async function (e) {
+        var rawUrl = e.target.result;
+        var nombre = prompt('Nombre para la imagen:') || file.name;
+        var dataUrl = await procesarConWorker(rawUrl);
+        var id = await guardarEnDB(dataUrl, nombre);
+        if (id) {
+          var container = document.getElementById('galeria-container');
+          var item = document.createElement('div');
+          item.className = 'galeria-item animated';
+          item.dataset.id = id;
+          item.innerHTML = '<img src="' + dataUrl + '" alt="' + nombre + '" onclick="abrirModal(\'' + dataUrl + '\', \'' + nombre.replace(/'/g, "\\'") + '\')"><button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button><div class="overlay"><p>' + nombre + '</p></div>';
+          container.appendChild(item);
+          actualizarContador();
+          registrarAccion('imagen_subida', nombre);
+          alert('Imagen guardada en IndexedDB');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function subirArchivo(event) {
+      procesarArchivo(event.target.files[0]);
+      event.target.value = '';
+    }
+
+    async function subirImagen(){
+      var url = prompt('Ingresa la URL de la imagen:');
+      if(url){
+        var nombre = prompt('Ingresa el nombre de la imagen:') || 'Nueva imagen';
+        var id = await guardarEnDB(url, nombre);
+        var container = document.getElementById('galeria-container');
+        var item = document.createElement('div');
+        item.className = 'galeria-item animated';
+        item.dataset.id = id;
+        item.innerHTML = '<img src="' + url + '" alt="' + nombre + '" onclick="abrirModal(\'' + url + '\', \'' + nombre.replace(/'/g, "\\'") + '\')"><button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button><div class="overlay"><p>' + nombre + '</p></div>';
+        container.appendChild(item);
+        actualizarContador();
+        registrarAccion('imagen_subida', nombre);
+        alert('Imagen agregada a la galería');
+      }
+    }
+
+    function abrirModal(src, descripcion){
+      var modal = document.getElementById('modal');
+      var img = document.getElementById('modal-img');
+      var desc = document.getElementById('modal-desc');
+      img.src = src;
+      desc.textContent = descripcion || '';
+      modal.classList.add('active');
+    }
+
+    function actualizarContador(){
+      var total = document.querySelectorAll('#galeria-container .galeria-item').length;
+      document.getElementById('total-imagenes').textContent = total;
+    }
+
+    function aplicarFiltro(elemento, filtro){
+      var img = elemento.querySelector('img');
+      img.style.filter = filtro === 'none' ? '' : filtro;
+    }
+
+    async function eliminarImagenDB(elemento){
+      if(confirm('¿Eliminar esta imagen de la galería?')){
+        var id = Number(elemento.dataset.id);
+        elemento.remove();
+        try {
+          await eliminar('imagenes', id);
+          registrarAccion('imagen_eliminada', 'ID: ' + id);
+        } catch(e) {
+          console.error('Error eliminando de IndexedDB:', e);
+        }
+        actualizarContador();
+      }
+    }
+
+    function cambiarFiltro(filtro){
+      var img = document.getElementById('modal-img');
+      img.style.filter = filtro === 'none' ? '' : filtro;
+    }
+
+    function guardarImagen(){
+      var img = document.getElementById('modal-img');
+      if(img.src){
+        var link = document.createElement('a');
+        link.href = img.src;
+        link.download = 'imagen-descargada';
+        link.target = '_blank';
+        link.click();
+        alert('Función de guardar activada. En producción, esto guardaría la imagen.');
+      }
+    }
+
+    async function apiFetch(url, options, onProgress){
+      try {
+        return await new Promise(function(resolve, reject) {
+          var xhr = new XMLHttpRequest();
+          xhr.open((options && options.method) || 'GET', url);
+
+          if (options && options.headers) {
+            Object.keys(options.headers).forEach(function(key) {
+              xhr.setRequestHeader(key, options.headers[key]);
+            });
+          }
+
+          xhr.responseType = 'json';
+
+          if (xhr.upload && typeof onProgress === 'function') {
+            xhr.upload.onprogress = function(e) {
+              if (e.lengthComputable) onProgress(e.loaded / e.total);
+            };
+          }
+
+          xhr.onload = function() {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              resolve(xhr.response);
+            } else {
+              reject(new Error('HTTP ' + xhr.status));
+            }
+          };
+
+          xhr.onerror = function() {
+            reject(new Error('Error de red'));
+          };
+
+          xhr.send(options && options.body ? options.body : null);
+        });
+      } catch(e) {
+        console.warn('Error de conexión con el servidor:', e.message);
+        return null;
+      }
+    }
+
+    async function sincronizar(tipo, datos, onProgress){
+      var resultado = await apiFetch('/api/' + tipo, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+      }, onProgress);
+      if(resultado) console.log('Sincronizado:', resultado.mensaje);
+      return resultado;
+    }
+
+    async function sincronizarTodo(){
+      var btn = document.getElementById('btn-sync');
+      if(btn) { btn.disabled = true; btn.textContent = 'Sincronizando...'; }
+
+      try {
+        var contactos = await obtenerTodos('contactos');
+        var usuarios = await obtenerTodos('usuarios');
+        var imagenes = await obtenerTodos('imagenes');
+        var payload = {};
+        if(contactos.length) payload.contactos = contactos;
+        if(usuarios.length) payload.usuarios = usuarios;
+        if(imagenes.length) payload.imagenes = imagenes;
+
+        if(Object.keys(payload).length === 0){
+          alert('No hay datos para sincronizar.');
+          if(btn) { btn.disabled = false; btn.textContent = 'Sincronizar todo con servidor'; }
+          return;
+        }
+
+        var resultado = await apiFetch('/api/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if(resultado && resultado.ok){
+          var msgs = [];
+          if(resultado.sincronizados.contactos) msgs.push(resultado.sincronizados.contactos + ' contactos');
+          if(resultado.sincronizados.usuarios) msgs.push(resultado.sincronizados.usuarios + ' usuarios');
+          if(resultado.sincronizados.imagenes) msgs.push(resultado.sincronizados.imagenes + ' imagenes');
+          registrarAccion('sincronizacion', msgs.length ? msgs.join(', ') : 'sin datos nuevos');
+          alert('Sincronizado con servidor: ' + (msgs.length ? msgs.join(', ') : 'sin datos nuevos'));
+        } else {
+          alert('Error de conexión con el servidor. Asegúrate de que el backend esté corriendo.');
+        }
+      } catch(e) {
+        alert('Error al sincronizar: ' + e.message);
+      }
+
+      if(btn) { btn.disabled = false; btn.textContent = 'Sincronizar todo con servidor'; }
+    }
+
+    async function cargarImagenesDB(){
+      try {
+        var datos = await obtenerTodos('imagenes');
+        datos.forEach(function(img){
+          var container = document.getElementById('galeria-container');
+          var item = document.createElement('div');
+          item.className = 'galeria-item animated';
+          item.dataset.id = img.id;
+          item.innerHTML = '<img src="' + img.src + '" alt="' + img.nombre + '" onclick="abrirModal(\'' + img.src + '\', \'' + img.nombre.replace(/'/g, "\\'") + '\')"><button class="btn-eliminar" onclick="event.stopPropagation(); eliminarImagenDB(this.parentNode)">✕</button><div class="overlay"><p>' + img.nombre + '</p></div>';
+          container.appendChild(item);
+        });
+        actualizarContador();
+      } catch(e) {
+        console.error('Error cargando desde IndexedDB:', e);
+      }
+    }
+
+    function updateProgressBar(pct) {
+      var bar = document.getElementById('progress-bar');
+      var text = document.getElementById('progress-text');
+      var container = document.getElementById('upload-progress');
+      if (!container) return;
+      container.style.display = 'block';
+      if (bar) bar.style.width = Math.round(pct * 100) + '%';
+      if (text) text.textContent = Math.round(pct * 100) + '%';
+      if (pct >= 1) setTimeout(function () { container.style.display = 'none'; }, 1500);
+    }
+
+    async function guardarEnDB(src, nombre){
+      try {
+        var id = await agregar('imagenes', { src: src, nombre: nombre, fecha: new Date().toISOString() });
+        if(src && src.startsWith('data:')){
+          updateProgressBar(0);
+          var resultado = await sincronizar('imagenes', { src: src, nombre: nombre }, function (pct) { updateProgressBar(pct); });
+          if(resultado && resultado.url){
+            await eliminar('imagenes', id);
+            id = await agregar('imagenes', { src: resultado.url, nombre: nombre, fecha: new Date().toISOString() });
+          }
+        }
+        return id;
+      } catch(e) {
+        console.error('Error guardando en IndexedDB:', e);
+        return null;
+      }
+    }
+
+    function dibujarHeaderCanvas(){
+      var canvas = document.getElementById('micanvas');
+      var ctx = canvas.getContext('2d');
+      var gradiente = ctx.createLinearGradient(0, 0, canvas.width, 0);
+      gradiente.addColorStop(0, '#e74c3c');
+      gradiente.addColorStop(0.5, '#f39c12');
+      gradiente.addColorStop(1, '#2ecc71');
+      ctx.fillStyle = gradiente;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, canvas.width, canvas.height, 15);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 36px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('Mi Web', canvas.width / 2, 50);
+    }
+
+    function dibujarGrafico(){
+      var canvas = document.getElementById('graficocanvas');
+      if(!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var datos = [85, 92, 78, 95, 88, 76, 90];
+      var labels = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul'];
+      var maximo = 100;
+      var anchoBarra = (canvas.width - 80) / datos.length;
+
+      ctx.fillStyle = '#f8f9fa';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#2c3e50';
+      ctx.font = 'bold 16px Arial';
+      ctx.fillText('Rendimiento Mensual (%)', 20, 30);
+
+      datos.forEach(function(valor, i){
+        var altoBarra = (valor / maximo) * 180;
+        var x = 40 + i * anchoBarra;
+        var y = 220 - altoBarra;
+
+        var gradienteBarra = ctx.createLinearGradient(x, y, x, 220);
+        gradienteBarra.addColorStop(0, '#3498db');
+        gradienteBarra.addColorStop(1, '#2c3e50');
+        ctx.fillStyle = gradienteBarra;
+        ctx.fillRect(x, y, anchoBarra - 10, altoBarra);
+
+        ctx.fillStyle = '#2c3e50';
+        ctx.font = '12px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(labels[i], x + (anchoBarra - 10) / 2, 235);
+        ctx.fillText(valor + '%', x + (anchoBarra - 10) / 2, y - 5);
+      });
+    }
+
+    function cambiarRango(){
+      var edad = document.getElementById('miedad');
+      var salida = document.getElementById('rango');
+      var calc = edad.value - 20;
+      if(calc < 0) calc = 0;
+      salida.innerHTML = calc + ' - ' + edad.value + ' años';
+    }
+
+    async function verDatos(storeName){
+      var container = document.getElementById('datos-container');
+      try {
+        var datos = await obtenerTodos(storeName);
+        if(datos.length === 0){
+          container.innerHTML = '<p style="color: #7f8c8d;">No hay datos en «' + storeName + '».</p>';
+          return;
+        }
+        var html = '<h3 style="margin-bottom: 10px; color: #2c3e50;">' + storeName.charAt(0).toUpperCase() + storeName.slice(1) + ' (' + datos.length + ')</h3>';
+        html += '<div style="overflow-x: auto;"><table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:14px;"><tr style="background:#34495e;color:#fff;">';
+        var keys = Object.keys(datos[0]);
+        keys.forEach(function(k){ html += '<th>' + k + '</th>'; });
+        html += '</tr>';
+        datos.forEach(function(item){
+          html += '<tr>';
+          keys.forEach(function(k){
+            var val = item[k];
+            if(val && typeof val === 'string' && val.length > 40) val = val.substring(0, 40) + '...';
+            html += '<td style="padding:6px 10px;border:1px solid #ddd;">' + (val || '') + '</td>';
+          });
+          html += '</tr>';
+        });
+        html += '</table></div>';
+        container.innerHTML = html;
+      } catch(e) {
+        container.innerHTML = '<p style="color: #e74c3c;">Error al leer datos: ' + e.message + '</p>';
+      }
+    }
+
+    function verCache() {
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'CACHE_STATUS' });
+        var container = document.getElementById('datos-container');
+        if (container) container.innerHTML = '<p style="color:#7f8c8d;">Consultando caché...</p>';
+      } else {
+        alert('Service Worker no está activo aún. Recarga la página.');
+      }
+    }
+
+    async function mostrarHistorial() {
+      var container = document.getElementById('historial-container');
+      try {
+        var items = await obtenerHistorial(50);
+        if (items.length === 0) {
+          container.innerHTML = '<p style="color: #7f8c8d;">No hay actividad registrada aún.</p>';
+          return;
+        }
+        var html = '<h3 style="margin-bottom: 10px; color: #2c3e50;">Últimas acciones (' + items.length + ')</h3>';
+        html += '<div style="overflow-x: auto;"><table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:14px;"><tr style="background:#34495e;color:#fff;"><th>Tipo</th><th>Detalle</th><th>Fecha</th></tr>';
+        items.forEach(function (item) {
+          var icono = '';
+          if (item.tipo === 'imagen_subida') icono = '🖼️';
+          else if (item.tipo === 'imagen_eliminada') icono = '🗑️';
+          else if (item.tipo === 'mensaje_enviado') icono = '✉️';
+          else if (item.tipo === 'usuario_registrado') icono = '👤';
+          else if (item.tipo === 'sincronizacion') icono = '🔄';
+          else if (item.tipo === 'ubicacion_obtenida') icono = '📍';
+          html += '<tr><td style="padding:6px 10px;border:1px solid #ddd;">' + icono + ' ' + item.tipo + '</td><td style="padding:6px 10px;border:1px solid #ddd;">' + (item.detalle || '') + '</td><td style="padding:6px 10px;border:1px solid #ddd;white-space:nowrap;">' + new Date(item.fecha).toLocaleString() + '</td></tr>';
+        });
+        html += '</table></div>';
+        container.innerHTML = html;
+      } catch (e) {
+        container.innerHTML = '<p style="color: #e74c3c;">Error al cargar historial: ' + e.message + '</p>';
+      }
+    }
+
+    function validarFormulario(e){
+      var inputs = e.target.querySelectorAll('input[required]');
+      var valido = true;
+      inputs.forEach(function(input){
+        if(!input.value.trim()){
+          input.style.borderColor = '#e74c3c';
+          valido = false;
+        } else {
+          input.style.borderColor = '#2ecc71';
+        }
+      });
+      if(!valido){
+        e.preventDefault();
+        alert('Por favor, completa todos los campos requeridos');
+      }
+    }
+
+    function setupDropZone() {
+      var dropZone = document.getElementById('drop-zone');
+      if (!dropZone) return;
+
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (ev) {
+        dropZone.addEventListener(ev, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+      });
+
+      dropZone.addEventListener('dragenter', function () {
+        dropZone.classList.add('dragover');
+      });
+
+      dropZone.addEventListener('dragleave', function (e) {
+        if (e.target === dropZone) dropZone.classList.remove('dragover');
+      });
+
+      dropZone.addEventListener('drop', function (e) {
+        dropZone.classList.remove('dragover');
+        var files = e.dataTransfer.files;
+        if (files.length > 0) procesarArchivo(files[0]);
+      });
+    }
+
+    var mapa = null;
+
+    function initMap() {
+      if (mapa) return;
+      var container = document.getElementById('mapa');
+      if (!container || typeof L === 'undefined') return;
+      mapa = L.map('mapa').setView([37.41947, -6.06916], 17);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(mapa);
+      L.marker([37.41947, -6.06916]).addTo(mapa)
+        .bindPopup('Calle Itálica 6, Valencina de la Concepción, Sevilla')
+        .openPopup();
+      setTimeout(function () { mapa.invalidateSize(); }, 100);
+    }
+
+    function obtenerUbicacion() {
+      if (!navigator.geolocation) {
+        alert('La geolocalización no está disponible en este navegador');
+        return;
+      }
+      var btn = document.getElementById('btn-geolocation');
+      btn.disabled = true;
+      btn.textContent = '📍 Obteniendo ubicación...';
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          document.getElementById('lat').value = pos.coords.latitude;
+          document.getElementById('lng').value = pos.coords.longitude;
+          registrarAccion('ubicacion_obtenida', pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4));
+          alert('Ubicación obtenida: ' + pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4));
+          btn.disabled = false;
+          btn.textContent = '✅ Ubicación obtenida';
+        },
+        function (err) {
+          alert('Error al obtener ubicación: ' + err.message);
+          btn.disabled = false;
+          btn.textContent = '📍 Obtener ubicación';
+        }
+      );
+    }
+
+    window.addEventListener('load', async function(){
+      dibujarHeaderCanvas();
+      setupDropZone();
+
+      var ws = null;
+      var wsTimer = null;
+
+      function conectarWS() {
+        if (wsTimer) { clearTimeout(wsTimer); wsTimer = null; }
+        if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+
+        var host = window.location.hostname || 'localhost';
+        var protocolo = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        var wsUrl = protocolo + '//' + host + ':3000';
+
+        ws = new WebSocket(wsUrl);
+        var current = ws;
+
+        ws.onopen = function () {
+          if (this !== current) return;
+          var badge = document.getElementById('ws-badge');
+          if (badge) { badge.textContent = '🟢 Conectado'; badge.className = 'status-online'; }
+        };
+
+        ws.onmessage = function (e) {
+          if (this !== current) return;
+          try {
+            var msg = JSON.parse(e.data);
+            if (msg.type === 'usuarios_online') {
+              var badge = document.getElementById('ws-badge');
+              if (badge) badge.textContent = '🟢 ' + msg.count + ' online';
+            }
+            if (msg.type === 'notificacion') {
+              mostrarToast(msg.mensaje);
+              registrarAccion('notificacion_ws', msg.mensaje);
+            }
+          } catch (_) {}
+        };
+
+        ws.onclose = function () {
+          if (this !== current) return;
+          var badge = document.getElementById('ws-badge');
+          if (badge) { badge.textContent = '🔴 Desconectado'; badge.className = 'status-away'; }
+          wsTimer = setTimeout(conectarWS, 3000);
+        };
+
+        ws.onerror = function () {
+          if (this !== current) return;
+          var badge = document.getElementById('ws-badge');
+          if (badge) badge.textContent = '🔴 Error WS';
+        };
+      }
+
+      function mostrarToast(mensaje) {
+        var toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = mensaje;
+        document.body.appendChild(toast);
+        setTimeout(function () { toast.classList.add('show'); }, 10);
+        setTimeout(function () { toast.classList.remove('show'); setTimeout(function () { toast.remove(); }, 300); }, 4000);
+      }
+
+      conectarWS();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { r.unregister(); });
+        });
+        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          console.log('SW registrado:', reg.scope);
+          var swBadge = document.getElementById('sw-badge');
+          if (swBadge) { swBadge.textContent = '✅ SW activo'; swBadge.className = 'status-online'; }
+          reg.addEventListener('updatefound', function () {
+            var nuevo = reg.installing;
+            if (nuevo) {
+              nuevo.addEventListener('statechange', function () {
+                if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
+                  if (confirm('Nueva versión disponible. ¿Actualizar?')) {
+                    nuevo.postMessage({ type: 'SKIP_WAITING' });
+                    window.location.reload();
+                  }
+                }
+              });
+            }
+          });
+        }).catch(function (e) {
+          console.warn('SW error:', e);
+          var swBadge = document.getElementById('sw-badge');
+          if (swBadge) swBadge.textContent = '❌ SW no disponible';
+        });
+
+        navigator.serviceWorker.addEventListener('message', function (e) {
+          if (e.data && e.data.type === 'CACHE_STATUS') {
+            var container = document.getElementById('datos-container');
+            if (container) {
+              var html = '<h3 style="margin-bottom:10px;color:#2c3e50;">Caché del Service Worker</h3>';
+              html += '<p><strong>Archivos en caché (' + e.data.total + '):</strong></p><ul style="text-align:left;">';
+              e.data.files.forEach(function (f) {
+                html += '<li style="padding:3px 0;font-size:13px;">' + f + '</li>';
+              });
+              html += '</ul>';
+              container.innerHTML = html;
+            }
+          }
+        });
+      }
+
+      try {
+        await initDB();
+        var migradas = await migrarDesdeLocalStorage();
+        if(migradas > 0) console.log('Migradas ' + migradas + ' imágenes a IndexedDB');
+      } catch(e) {
+        console.warn('IndexedDB no disponible:', e);
+      }
+      await cargarImagenesDB();
+      actualizarContador();
+
+      var edad = document.getElementById('miedad');
+      if(edad){
+        edad.addEventListener('input', cambiarRango);
+        cambiarRango();
+      }
+
+      var formInfo = document.forms['informacion'];
+      if(formInfo){
+        formInfo.addEventListener('submit', function(e){
+          e.preventDefault();
+          if(!formInfo.checkValidity()){
+            alert('Por favor, completa el formulario correctamente');
+            return;
+          }
+        });
+      }
+
+      var btnRegistro = document.getElementById('enviar');
+      if(btnRegistro){
+        btnRegistro.addEventListener('click', async function(){
+          var form = document.forms['informacion'];
+          if(!form.checkValidity()){
+            alert('Por favor, completa el formulario correctamente');
+            return;
+          }
+          var datos = {
+            usuario: document.getElementById('usuario').value,
+            email: document.getElementById('email-reg').value,
+            password: document.getElementById('password').value,
+            edad: document.getElementById('miedad').value,
+            fecha: new Date().toISOString()
+          };
+          try {
+            await agregar('usuarios', datos);
+            sincronizar('usuarios', datos);
+            registrarAccion('usuario_registrado', datos.usuario);
+            alert('¡Usuario registrado correctamente en IndexedDB!');
+            form.reset();
+          } catch(e) {
+            alert('Error al registrar. El usuario puede ya existir.');
+          }
+        });
+      }
+
+      var formContacto = document.getElementById('form-contacto');
+      if(formContacto){
+        formContacto.addEventListener('submit', async function(e){
+          e.preventDefault();
+          var datos = {
+            nombre: document.getElementById('nombre').value,
+            email: document.getElementById('email').value,
+            asunto: document.getElementById('asunto').value,
+            mensaje: document.getElementById('mensaje').value,
+            lat: document.getElementById('lat').value,
+            lng: document.getElementById('lng').value,
+            fecha: new Date().toISOString()
+          };
+          try {
+            await agregar('contactos', datos);
+            sincronizar('contactos', datos);
+            registrarAccion('mensaje_enviado', datos.nombre + ' - ' + datos.asunto);
+            alert('¡Gracias por contactarnos! Te responderemos pronto.');
+            formContacto.reset();
+          } catch(e) {
+            alert('Error al guardar el mensaje. Inténtalo de nuevo.');
+          }
+        });
+      }
+
+      var cerrarBtn = document.querySelector('.cerrar-modal');
+      if(cerrarBtn){
+        cerrarBtn.style.background = '#e74c3c';
+        cerrarBtn.style.color = 'white';
+        cerrarBtn.style.border = 'none';
+        cerrarBtn.style.padding = '10px 20px';
+        cerrarBtn.style.borderRadius = '5px';
+        cerrarBtn.style.cursor = 'pointer';
+      }
+    });
+
+    window.addEventListener('resize', function(){
+      if(document.getElementById('servicios').style.display !== 'none'){
+        dibujarGrafico();
+      }
+    });
+
+    var tabVisible = true;
+    document.addEventListener('visibilitychange', function () {
+      tabVisible = !document.hidden;
+      var badge = document.getElementById('status-badge');
+      if (badge) {
+        badge.textContent = tabVisible ? '🟢 En línea' : '🔴 Ausente';
+        badge.className = tabVisible ? 'status-online' : 'status-away';
+      }
+      registrarAccion(tabVisible ? 'tab_visible' : 'tab_oculta', 'Usuario ' + (tabVisible ? 'regresó' : 'salió de') + ' la página');
+    });
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "mi-projecto-backend",
+  "version": "1.0.0",
+  "description": "Backend REST API para Mi Web",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cloudinary": "^2.10.0",
+    "ws": "^8.20.0"
+  }
+}
